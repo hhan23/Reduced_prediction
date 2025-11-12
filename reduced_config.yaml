@@ -1,0 +1,34 @@
+
+is_training: 1      # 是否启用训练模式
+model_id: "test"
+model: "b-vae" # options: [iTransformer, Transformer]
+checkpoints: "./bvae_checkpoints/"
+use_checkpoint: 1
+
+# Data loader
+train_dir: "/HOME/scw6di9/run/data/train"
+test_dir: "/HOME/scw6di9/run/data/test"
+vali_split: 0.8
+
+data_dim: 2
+
+z_dim: 20
+beta: 0.04
+
+# Optimization
+num_workers: 10
+itr: 1  # Number of experiment iterations
+train_epochs: 1000      # 训练批次
+batch_size: 200      
+test_batch_size: 1    
+patience: 4  # Early stopping patience
+learning_rate: 0.001
+des: "test"  # Experiment description
+loss: "MSE"
+lradj: "cosine"  # Learning rate adjustment
+use_amp: false  # Automatic mixed precision training
+# GPU settings
+use_gpu: true
+gpu: 0
+use_multi_gpu: false
+devices: "0,1,2,3"

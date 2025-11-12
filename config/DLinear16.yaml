@@ -1,0 +1,154 @@
+# config.yaml
+
+# Basic configuration
+task_name: "long_term_forecast"  # options:[long_term_forecast]
+is_training: 1      # 是否启用训练模式
+test_autoregressive: 0  #是否测试自回归
+model_id: "test"
+model: "DLinear"  # options: [iTransformer, Transformer, b-vae, TimesNet, DLinear]
+
+# Data loader
+data: "reduction"   # 读取数据类名 options:[reduction]
+train_root_path: "/home/hhan/dataset/train_beta_0.04_zdim_20_0"
+test_root_path: "/home/hhan/dataset/test_beta_0.04_zdim_20_0"
+train_data_path:  # 这是一个包含多个数据路径的列表
+  - '10mm_1.5m_up_1200000.0.csv'     
+  - '10mm_3.5m_up_900000.0.csv'
+  - '5mm_1.5m_up_600000.0.csv'
+  - '10mm_1.5m_up_300000.0.csv'       
+  - '20mm_1.5m_up_1200000.0.csv'      
+  - '5mm_1.5m_up_900000.0.csv'
+  - '10mm_1.5m_up_600000.0.csv'       
+  - '20mm_1.5m_up_300000.0.csv'
+  - '5mm_2.5m_behind_1200000.0.csv'
+  - '10mm_1.5m_up_900000.0.csv'       
+  - '20mm_1.5m_up_600000.0.csv'      
+  - '5mm_2.5m_behind_300000.0.csv'
+  - '10mm_2.5m_behind_1200000.0.csv'  
+  - '20mm_1.5m_up_900000.0.csv'       
+  - '5mm_2.5m_behind_600000.0.csv'
+  - '10mm_2.5m_behind_300000.0.csv'   
+  - '20mm_2.5m_behind_1200000.0.csv'  
+  - '5mm_2.5m_behind_900000.0.csv'
+  - '10mm_2.5m_behind_600000.0.csv'   
+  - '20mm_2.5m_behind_300000.0.csv'   
+  - '5mm_2.5m_bottom_1200000.0.csv'
+  - '10mm_2.5m_behind_900000.0.csv'   
+  - '20mm_2.5m_behind_600000.0.csv'   
+  - '5mm_2.5m_bottom_300000.0.csv'
+  - '10mm_2.5m_bottom_1200000.0.csv'  
+  - '20mm_2.5m_behind_900000.0.csv'   
+  - '5mm_2.5m_bottom_600000.0.csv'
+  - '10mm_2.5m_bottom_300000.0.csv'   
+  - '20mm_2.5m_bottom_1200000.0.csv'  
+  - '5mm_2.5m_bottom_900000.0.csv'
+  - '10mm_2.5m_bottom_600000.0.csv'   
+  - '20mm_2.5m_bottom_300000.0.csv'   
+  - '5mm_2.5m_front_1200000.0.csv'
+  - '10mm_2.5m_bottom_900000.0.csv'   
+  - '20mm_2.5m_bottom_600000.0.csv'   
+  - '5mm_2.5m_front_300000.0.csv'
+  - '10mm_2.5m_front_1200000.0.csv'   
+  - '20mm_2.5m_bottom_900000.0.csv'   
+  - '5mm_2.5m_front_600000.0.csv'
+  - '10mm_2.5m_front_300000.0.csv'    
+  - '20mm_2.5m_front_1200000.0.csv'   
+  - '5mm_2.5m_front_900000.0.csv'
+  - '10mm_2.5m_front_600000.0.csv'    
+  - '20mm_2.5m_front_300000.0.csv'    
+  - '5mm_2.5m_up_1200000.0.csv'
+  - '10mm_2.5m_front_900000.0.csv'    
+  - '20mm_2.5m_front_600000.0.csv'    
+  - '5mm_2.5m_up_300000.0.csv'
+  - '10mm_2.5m_up_1200000.0.csv'      
+  - '20mm_2.5m_front_900000.0.csv'    
+  - '5mm_2.5m_up_600000.0.csv'
+  - '10mm_2.5m_up_300000.0.csv'       
+  - '20mm_2.5m_up_1200000.0.csv'      
+  - '5mm_2.5m_up_900000.0.csv'
+  - '10mm_2.5m_up_600000.0.csv'       
+  - '20mm_2.5m_up_300000.0.csv'       
+  - '5mm_3.5m_up_1200000.0.csv'
+  - '10mm_2.5m_up_900000.0.csv'       
+  - '20mm_2.5m_up_600000.0.csv'       
+  - '5mm_3.5m_up_300000.0.csv'
+  - '10mm_3.5m_up_1200000.0.csv'      
+  - '20mm_2.5m_up_900000.0.csv'       
+  - '5mm_3.5m_up_600000.0.csv'
+  - '10mm_3.5m_up_300000.0.csv'      
+  - '5mm_1.5m_up_1200000.0.csv'      
+  - '5mm_3.5m_up_900000.0.csv'
+
+test_data_path:
+  - '20mm_3.5m_up_300000.0.csv'
+  - '20mm_3.5m_up_600000.0.csv'
+  - '20mm_3.5m_up_900000.0.csv'
+  - '20mm_3.5m_up_1200000.0.csv'
+
+freq: "s"  # options:[s, t, h, d, b, w, m]
+checkpoints: "./checkpoints/"
+
+# Forecasting task
+seq_len: 8           # 输入长度
+label_len: 4         # 帮助预测长度
+pred_len: 8          # 预测长度
+seasonal_patterns: "Monthly"
+inverse: false        # 逆
+
+# Model definition
+enc_in: 20  # Encoder input size
+dec_in: 20  # Decoder input size
+c_out: 20  # Output size
+d_model: 512  # Dimension of the model  variates to d_model
+n_heads: 8  # Number of heads
+e_layers: 2  # Number of encoder layers
+d_layers: 1  # Number of decoder layers
+d_ff: 1024  # Dimension of the feedforward network
+factor: 3  # Attention factor
+dropout: 0.2
+embed: "timeF"  # options:[timeF, fixed, learned]
+activation: "gelu"
+output_attention: false  # Whether to output attention in encoderp
+moving_avg: 5
+
+# Optimization
+num_workers: 10
+itr: 1  # Number of experiment iterations
+train_epochs: 50      # 训练批次
+batch_size: 64       
+test_batch_size: 1    
+patience: 4  # Early stopping patience
+learning_rate: 0.001
+des: "test"  # Experiment description
+loss: "MSE"
+lradj: "type1"  # Learning rate adjustment
+use_amp: false  # Automatic mixed precision training
+
+# GPU settings
+use_gpu: true
+gpu: 0
+use_multi_gpu: false
+devices: "0,1,2,3"
+
+# Metrics (DTW)
+use_dtw: false  # Whether to use DTW metric
+
+# Data augmentation
+augmentation_ratio: 0
+seed: 2
+jitter: false
+scaling: false
+permutation: false
+randompermutation: false
+magwarp: false
+timewarp: false
+windowslice: false
+windowwarp: false
+rotation: false
+spawner: false
+dtwwarp: false
+shapedtwwarp: false
+wdba: false
+discdtw: false
+discsdtw: false
+extra_tag: ""
